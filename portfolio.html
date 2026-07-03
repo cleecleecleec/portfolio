@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AETHER — Christian Lee | Physics Science Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+    :root {
+        --void: #04060f;
+        --panel: rgba(11, 16, 32, 0.62);
+        --panel-solid: rgba(9, 13, 27, 0.94);
+        --stroke: rgba(120, 160, 255, 0.16);
+        --stroke-bright: rgba(120, 180, 255, 0.45);
+        --cyan: #27e3ff;
+        --cyan-deep: #0fb6d8;
+        --violet: #8b7bff;
+        --amber: #ffd27a;
+        --txt: #e8f0ff;
+        --txt-dim: #93a4cf;
+        --txt-faint: #5f6f96;
+        --radius: 16px;
+        --ui: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --display: 'Orbitron', 'Space Grotesk', sans-serif;
+        --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        background: var(--void);
+        color: var(--txt);
+        font-family: var(--ui);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+    }
+
+    body::before {
+        content: '';
+        position: fixed; inset: 0; z-index: 0;
+        background:
+            radial-gradient(circle at 15% 8%, rgba(139,123,255,0.16), transparent 45%),
+            radial-gradient(circle at 85% 18%, rgba(39,227,255,0.12), transparent 40%),
+            radial-gradient(circle at 50% 95%, rgba(39,227,255,0.08), transparent 50%);
+        pointer-events: none;
+    }
+
+    a { color: var(--cyan); }
+
+    .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+    /* ---------- Nav ---------- */
+    nav {
+        position: sticky; top: 0; z-index: 50;
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        background: rgba(4,6,15,0.72); border-bottom: 1px solid var(--stroke);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; max-width: 1080px; }
+    .nav-brand { display: flex; align-items: center; gap: 10px; }
+    .nav-mark { position: relative; width: 22px; height: 22px; display: grid; place-items: center; }
+    .nav-mark::before { content:''; position:absolute; inset:0; border-radius:50%; border:1.5px solid var(--cyan); box-shadow:0 0 10px rgba(39,227,255,0.6); transform: rotate(28deg) scaleY(0.5); }
+    .nav-mark::after { content:''; width:7px; height:7px; border-radius:50%; background: radial-gradient(circle at 30% 30%, #fff, var(--cyan)); box-shadow:0 0 10px var(--cyan); }
+    .nav-brand b { font-family: var(--display); letter-spacing: 3px; font-size: 14px; }
+    .nav-links { display: flex; gap: 26px; font-size: 12.5px; letter-spacing: 1px; text-transform: uppercase; }
+    .nav-links a { color: var(--txt-dim); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--cyan); }
+    @media (max-width: 640px) { .nav-links { display: none; } }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 92px 0 64px; text-align: center; }
+    .eyebrow {
+        display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px; padding: 7px 16px;
+        border: 1px solid var(--stroke); border-radius: 999px; background: var(--panel);
+        font-family: var(--mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan);
+    }
+    .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: #46f7a0; box-shadow: 0 0 8px #46f7a0; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+    .hero h1 {
+        font-family: var(--display); font-weight: 900; letter-spacing: 3px;
+        font-size: clamp(34px, 6.5vw, 62px); line-height: 1.08;
+        background: linear-gradient(135deg, #fff 20%, var(--cyan) 60%, var(--violet) 100%);
+        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        margin-bottom: 18px;
+    }
+    .hero p.lead { max-width: 640px; margin: 0 auto; color: var(--txt-dim); font-size: 16.5px; }
+    .hero .byline { margin-top: 26px; font-family: var(--mono); font-size: 12px; letter-spacing: 1px; color: var(--txt-faint); }
+    .hero .byline b { color: var(--txt); }
+
+    /* ---------- Section shell ---------- */
+    section { padding: 58px 0; border-top: 1px solid var(--stroke); }
+    .section-tag {
+        font-family: var(--mono); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--cyan);
+        margin-bottom: 10px; display: block;
+    }
+    h2 {
+        font-family: var(--display); font-weight: 700; letter-spacing: 1.5px;
+        font-size: clamp(22px, 3.4vw, 30px); margin-bottom: 20px; color: #fff;
+    }
+    section > .wrap > p { color: var(--txt-dim); max-width: 720px; font-size: 15.5px; }
+    section > .wrap > p + p { margin-top: 14px; }
+
+    /* ---------- Live demo ---------- */
+    .demo-frame-shell {
+        margin-top: 26px; border: 1px solid var(--stroke-bright); border-radius: var(--radius); overflow: hidden;
+        box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(39,227,255,0.08);
+        background: #000;
+    }
+    .demo-frame-bar {
+        display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--panel-solid); border-bottom: 1px solid var(--stroke);
+    }
+    .demo-frame-bar span.d { width: 10px; height: 10px; border-radius: 50%; }
+    .demo-frame-bar span.d1 { background: #ff5f57; } .demo-frame-bar span.d2 { background: #febc2e; } .demo-frame-bar span.d3 { background: #28c840; }
+    .demo-frame-bar .path { margin-left: 10px; font-family: var(--mono); font-size: 11px; color: var(--txt-faint); }
+    iframe.demo-frame { width: 100%; height: 620px; border: 0; display: block; background: #04060f; }
+    .demo-caption { margin-top: 14px; color: var(--txt-faint); font-size: 13px; }
+    .demo-caption strong { color: var(--txt-dim); }
+    .demo-fallback {
+        display: none; padding: 60px 24px; text-align: center; color: var(--txt-dim); font-size: 14px;
+    }
+    .demo-fallback a.btn {
+        display: inline-block; margin-top: 14px; padding: 10px 22px; border: 1px solid var(--cyan); border-radius: 999px;
+        color: var(--void); background: linear-gradient(135deg, var(--cyan), var(--cyan-deep)); text-decoration: none;
+        font-weight: 600; font-size: 13px; letter-spacing: 0.5px;
+    }
+
+    /* ---------- Feature grid ---------- */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+        padding: 22px; background: var(--panel); border: 1px solid var(--stroke); border-radius: var(--radius);
+        transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: var(--stroke-bright); transform: translateY(-3px); }
+    .card .icon { font-size: 22px; margin-bottom: 12px; display: block; }
+    .card h3 { font-family: var(--display); font-size: 13.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; }
+    .card p { color: var(--txt-dim); font-size: 13.5px; }
+
+    /* ---------- Physics concept list ---------- */
+    .concept { display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid var(--stroke); }
+    .concept:first-of-type { border-top: none; }
+    .concept .num { font-family: var(--display); font-size: 22px; color: var(--violet); min-width: 46px; }
+    .concept h3 { font-size: 16px; color: #fff; margin-bottom: 6px; font-family: var(--ui); font-weight: 700; }
+    .concept p { color: var(--txt-dim); font-size: 14.5px; }
+    .concept code { font-family: var(--mono); color: var(--amber); background: rgba(255,210,122,0.08); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+
+    /* ---------- Tech stack chips ---------- */
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .chip {
+        display: flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid var(--stroke); border-radius: 999px;
+        background: var(--panel); font-family: var(--mono); font-size: 12.5px; color: var(--txt-dim);
+    }
+    .chip .dot2 { width: 7px; height: 7px; border-radius: 50%; }
+
+    /* ---------- Reflection ---------- */
+    .reflect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 26px; }
+    @media (max-width: 720px) { .reflect-grid { grid-template-columns: 1fr; } }
+    .reflect-box { padding: 22px; border: 1px solid var(--stroke); border-radius: var(--radius); background: var(--panel); }
+    .reflect-box h3 { font-family: var(--display); font-size: 12.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--violet); margin-bottom: 12px; }
+    .reflect-box ul { padding-left: 18px; color: var(--txt-dim); font-size: 14px; }
+    .reflect-box li { margin-bottom: 8px; }
+
+    /* ---------- Footer ---------- */
+    footer { padding: 40px 0 60px; text-align: center; color: var(--txt-faint); font-size: 12.5px; }
+    footer .heart { color: var(--cyan); }
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="wrap">
+        <div class="nav-brand">
+            <span class="nav-mark" aria-hidden="true"></span>
+            <b>AETHER</b>
+        </div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#demo">Live Demo</a>
+            <a href="#features">Features</a>
+            <a href="#physics">Physics</a>
+            <a href="#build">Build</a>
+            <a href="#reflection">Reflection</a>
+        </div>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="wrap">
+        <span class="eyebrow"><span class="dot"></span>Physics Science Project</span>
+        <h1>AETHER<br>Gravitational Dynamics Lab</h1>
+        <p class="lead">An interactive 3D physics playground where you drop objects, tune gravity, friction, and wind, and watch real physics play out in front of you — built to make physics click for people who learn better by touching it than reading about it.</p>
+        <div class="byline">Built by <b>Christian Lee</b> &mdash; High School Physics Project</div>
+    </div>
+</header>
+
+<section id="about">
+    <div class="wrap">
+        <span class="section-tag">// Why This Project</span>
+        <h2>Physics you can pick up and throw</h2>
+        <p>Most physics classes teach gravity, friction, and momentum through diagrams and formulas on a whiteboard. I wanted to build something different: a space where those same ideas are things you can actually <em>see</em> and <em>break</em>. That's the idea behind AETHER &mdash; a browser-based 3D lab where you drop spheres, cubes, and pyramids onto a surface and watch real rigid-body physics decide what happens next.</p>
+        <p>I chose this idea for two reasons. First, it was original &mdash; instead of a poster board or a slideshow, I wanted to build a real simulation from scratch using the same kind of physics engines used in games. Second, and more importantly, I wanted to help other students understand physics the way I understand it best: interactively. If someone can drag a slider and watch a glass sphere shatter differently than a wood one, gravity and material fragility stop being abstract and start being obvious.</p>
+    </div>
+</section>
+
+<section id="demo">
+    <div class="wrap">
+        <span class="section-tag">// Try It Yourself</span>
+        <h2>Live Demo</h2>
+        <p>This is the actual project running live, embedded directly below &mdash; not a screenshot. Pick a shape from the dock at the bottom, click the ground to drop it, and try switching between Earth, Mars, and a fully custom gravity environment using the tabs in the top right.</p>
+        <div class="demo-frame-shell">
+            <div class="demo-frame-bar">
+                <span class="d d1"></span><span class="d d2"></span><span class="d d3"></span>
+                <span class="path">index.html &mdash; AETHER Gravitational Dynamics Lab</span>
+            </div>
+            <iframe class="demo-frame" src="index.html" title="AETHER Gravitational Dynamics Lab — live simulation" loading="lazy" allow="fullscreen"></iframe>
+        </div>
+        <p class="demo-caption"><strong>Tip:</strong> drag a dropped object to lift and throw it, drag empty space to orbit the camera, and scroll to zoom. If the demo above doesn't load, open <a href="index.html">index.html</a> directly in the same folder.</p>
+    </div>
+</section>
+
+<section id="features">
+    <div class="wrap">
+        <span class="section-tag">// What It Can Do</span>
+        <h2>Feature Overview</h2>
+        <div class="grid">
+            <div class="card">
+                <span class="icon">&#9679;</span>
+                <h3>Deployable Bodies</h3>
+                <p>Drop spheres, cubes, and square pyramids anywhere on the platform. Each one is a real rigid body with its own mass, volume, and collision shape.</p>
+            </div>
+            <div class="card">
+                <span class="icon">&#9670;</span>
+                <h3>Four Materials</h3>
+                <p>Wood, stone, glass, and metal each carry their own density, bounciness (restitution), surface friction, and fragility &mdash; so identical shapes behave completely differently.</p>
+            </div>
+            <div class="card">
+                <span class="icon">&#127760;</span>
+                <h3>Three Gravity Worlds</h3>
+                <p>Switch between Earth (9.82 m/s&sup2;), Mars (3.71 m/s&sup2;), and a fully Custom environment with an adjustable gravity value and color palette.</p>
+            </div>
+            <div class="card">
+                <span class="icon">&#128168;</span>
+                <h3>Wind &amp; Friction Fields</h3>
+                <p>Sliders control ground friction and a directional wind force that pushes bodies across the platform in real time.</p>
+            </div>
+            <div class="card">
+                <span class="icon">&#9203;</span>
+                <h3>Time Control</h3>
+                <p>Slow the simulation down to 0.1&times; speed, speed it up to 3&times;, or pause it entirely to study a moment frame-by-frame.</p>
+            </div>
+            <div class="card">
+                <span class="icon">&#128165;</span>
+                <h3>Impact Fracturing</h3>
+                <p>Hit something hard enough and it shatters into 4&ndash;7 uneven fragments that inherit the parent's velocity and material, then despawn after a few seconds.</p>
+            </div>
+            <div class="card">
+                <span class="icon">&#9878;&#65039;</span>
+                <h3>Body Telemetry</h3>
+                <p>Select any object to see its live mass, weight, altitude, speed, and structural integrity, and edit its mass, material, or color on the fly.</p>
+            </div>
+            <div class="card">
+                <span class="icon">&#128444;&#65039;</span>
+                <h3>Drag-and-Throw</h3>
+                <p>Click and drag any body to lift it, then release to fling it with real momentum carried over from the drag motion.</p>
+            </div>
+            <div class="card">
+                <span class="icon">&#128172;</span>
+                <h3>Visitor Feedback</h3>
+                <p>An anonymous comment box lets classmates and judges leave feedback directly on the project, stored through a lightweight backend.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="physics">
+    <div class="wrap">
+        <span class="section-tag">// The Physics Underneath</span>
+        <h2>Concepts This Project Demonstrates</h2>
+        <p>Every control in AETHER maps to a real physics concept, not just a visual effect. Here's what's actually being calculated behind each interaction.</p>
+
+        <div class="concept">
+            <div class="num">01</div>
+            <div>
+                <h3>Gravitational Acceleration</h3>
+                <p>Each environment sets a different value for <code>g</code>. Earth uses 9.82 m/s&sup2;, Mars uses 3.71 m/s&sup2; &mdash; less than half of Earth's &mdash; which is why the exact same throw sails much farther and falls much slower on Mars.</p>
+            </div>
+        </div>
+        <div class="concept">
+            <div class="num">02</div>
+            <div>
+                <h3>Weight vs. Mass</h3>
+                <p>Mass (in kg) stays constant no matter the planet, but weight is calculated live as <code>W = m &times; g</code>, shown in newtons in the telemetry panel &mdash; a direct, adjustable demonstration that weight is a force, not a fixed property of an object.</p>
+            </div>
+        </div>
+        <div class="concept">
+            <div class="num">03</div>
+            <div>
+                <h3>Density and Material Behavior</h3>
+                <p>Mass isn't set by hand &mdash; it's computed from each shape's volume times its material's density (stone at 2.4, metal at 3.0, wood at 0.7). Heavier materials hit harder and are pushed less by wind.</p>
+            </div>
+        </div>
+        <div class="concept">
+            <div class="num">04</div>
+            <div>
+                <h3>Restitution &amp; Friction</h3>
+                <p>Every material has a restitution value controlling how much energy survives a bounce, and a friction coefficient controlling how quickly it stops sliding &mdash; glass bounces sharply and slides easily, stone barely bounces at all.</p>
+            </div>
+        </div>
+        <div class="concept">
+            <div class="num">05</div>
+            <div>
+                <h3>Impact Force &amp; Fragility</h3>
+                <p>Collision speed is measured on every impact. Once the accumulated impact energy crosses a material's fragility threshold, the object fractures &mdash; modeling how brittle materials fail under stress in a way rigid bodies alone can't.</p>
+            </div>
+        </div>
+        <div class="concept">
+            <div class="num">06</div>
+            <div>
+                <h3>Vector Forces (Wind)</h3>
+                <p>Wind is applied as a continuous directional force vector, split into X/Z components from an angle in degrees &mdash; a live example of resolving a force into its components.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="build">
+    <div class="wrap">
+        <span class="section-tag">// How It's Built</span>
+        <h2>Tools &amp; Tech Stack</h2>
+        <p>AETHER runs entirely in the browser as a single HTML file &mdash; no installs, no build step. It leans on two open-source libraries to handle the heavy lifting of 3D rendering and physics simulation, while all the environment logic, materials, and UI are custom code.</p>
+        <div class="chips">
+            <span class="chip"><span class="dot2" style="background:var(--cyan)"></span>Three.js &mdash; 3D rendering &amp; lighting</span>
+            <span class="chip"><span class="dot2" style="background:var(--violet)"></span>cannon-es &mdash; rigid-body physics engine</span>
+            <span class="chip"><span class="dot2" style="background:var(--amber)"></span>Vanilla JavaScript, HTML &amp; CSS</span>
+            <span class="chip"><span class="dot2" style="background:#46f7a0"></span>Supabase &mdash; anonymous feedback storage</span>
+            <span class="chip"><span class="dot2" style="background:#ff9f43"></span>Procedural canvas textures for materials &amp; terrain</span>
+        </div>
+    </div>
+</section>
+
+<section id="reflection">
+    <div class="wrap">
+        <span class="section-tag">// Looking Back</span>
+        <h2>What I Learned &amp; What's Next</h2>
+        <div class="reflect-grid">
+            <div class="reflect-box">
+                <h3>What I Learned</h3>
+                <ul>
+                    <li>How rigid-body physics engines actually simulate gravity, collisions, and friction under the hood.</li>
+                    <li>How to translate real formulas (weight, density, force vectors) into working, adjustable code instead of static numbers.</li>
+                    <li>How much a concept "clicks" faster when you can change one variable and immediately see the result.</li>
+                </ul>
+            </div>
+            <div class="reflect-box">
+                <h3>Future Improvements</h3>
+                <ul>
+                    <li>Add more planets (Jupiter, the Moon) to compare a wider range of gravities.</li>
+                    <li>Graph velocity and acceleration over time instead of just showing live numbers.</li>
+                    <li>Let users save and reload custom scenes to compare setups side by side.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="wrap">
+        Built with <span class="heart">&#9671;</span> by Christian Lee &mdash; AETHER Gravitational Dynamics Lab, a physics science project.
+    </div>
+</footer>
+
+</body>
+</html>
